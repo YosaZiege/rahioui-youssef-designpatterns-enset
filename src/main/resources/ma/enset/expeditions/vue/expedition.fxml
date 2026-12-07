@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="ma.enset.expeditions.vue.ControleurExpedition" spacing="10" prefWidth="910">
+    <padding><Insets top="18" right="18" bottom="18" left="18"/></padding>
+    <HBox spacing="12" alignment="CENTER_LEFT">
+        <Label text="Expéditions de colis" style="-fx-font-size: 22px; -fx-font-weight: bold;"/>
+        <Pane HBox.hgrow="ALWAYS"/>
+        <Label text="État :"/>
+        <Label fx:id="statut" style="-fx-font-weight: bold;"/>
+    </HBox>
+    <HBox fx:id="editionColis" spacing="8" alignment="CENTER_LEFT">
+        <Label text="Référence"/>
+        <TextField fx:id="reference" text="C-01" prefColumnCount="8"/>
+        <Label text="Poids (kg)"/>
+        <TextField fx:id="poids" text="2" prefColumnCount="5"/>
+        <Button text="Appliquer le colis" onAction="#appliquerColis"/>
+    </HBox>
+    <Label text="Itinéraire" style="-fx-font-weight: bold;"/>
+    <TableView fx:id="parcours" prefHeight="165">
+        <columns>
+            <TableColumn fx:id="colDepart" text="Départ" prefWidth="160"/>
+            <TableColumn fx:id="colArrivee" text="Arrivée" prefWidth="160"/>
+            <TableColumn fx:id="colDistance" text="Distance (km)" prefWidth="120"/>
+            <TableColumn fx:id="colTarif" text="Tarif et options" prefWidth="345"/>
+        </columns>
+    </TableView>
+    <VBox fx:id="editionTroncon" spacing="8">
+        <HBox spacing="8" alignment="CENTER_LEFT">
+            <Label text="Départ"/><ComboBox fx:id="depart" prefWidth="120"/>
+            <Label text="Arrivée"/><ComboBox fx:id="arrivee" prefWidth="120"/>
+            <Label text="Km"/><TextField fx:id="distance" text="45" prefColumnCount="4"/>
+            <Label text="Tarif"/><ComboBox fx:id="tarif"/>
+        </HBox>
+        <HBox spacing="12" alignment="CENTER_LEFT">
+            <CheckBox fx:id="suivi" text="Suivi (+3 DH)" selected="true"/>
+            <CheckBox fx:id="manutention" text="Manutention (+7 DH)" selected="true"/>
+            <Button text="Ajouter" onAction="#ajouterTroncon"/>
+            <Button text="Remplacer la ligne choisie" onAction="#remplacerTroncon"/>
+        </HBox>
+    </VBox>
+    <Separator/>
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Button text="Estimer" onAction="#estimer"/>
+        <Label fx:id="total" style="-fx-font-weight: bold;"/>
+        <Pane HBox.hgrow="ALWAYS"/>
+        <Label text="Rôle de démonstration"/><ComboBox fx:id="role"/>
+        <Button fx:id="boutonExpedier" text="Expédier" onAction="#expedier"/>
+        <Button fx:id="boutonLivrer" text="Confirmer la livraison" onAction="#livrer"/>
+    </HBox>
+    <Label fx:id="message" wrapText="true" minHeight="22" style="-fx-text-fill: #a32121;"/>
+</VBox>
