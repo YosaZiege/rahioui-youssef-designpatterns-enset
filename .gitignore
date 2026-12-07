@@ -1,0 +1,7 @@
+/target/
+/.idea/
+*.iml
+*.class
+/EXAM-DAY.md
+/NeuralNetworkDemo.java
+/*.pdf
