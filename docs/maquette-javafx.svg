@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="480" viewBox="0 0 880 480" role="img" aria-labelledby="titre description">
+  <title id="titre">Maquette JavaFX — Expédition C-01</title>
+  <desc id="description">Fenêtre de préparation d’un colis de 2 kilogrammes. Deux tronçons relient Casablanca et Kénitra via Rabat. Le coût total est de 44,60 dirhams.</desc>
+  <defs>
+    <style>
+      text { font-family: 'DejaVu Sans', sans-serif; fill: #192c3d; font-size: 15px; }
+      .titre { font-size: 21px; font-weight: bold; }
+      .section { font-weight: bold; }
+      .petit { font-size: 13px; }
+      .inverse { fill: white; }
+      .muet { fill: #506577; }
+    </style>
+  </defs>
+  <rect width="880" height="480" fill="#f2f5f8"/>
+  <rect x="16" y="16" width="848" height="448" rx="10" fill="#ffffff" stroke="#c8d4df"/>
+  <path d="M26 16h828a10 10 0 0 1 10 10v43H16V26a10 10 0 0 1 10-10z" fill="#234661"/>
+  <text x="36" y="50" class="titre inverse">Expédition de colis</text>
+  <rect x="694" y="28" width="150" height="30" rx="15" fill="#e8f2fa"/>
+  <text x="769" y="48" text-anchor="middle" class="petit section">EN PRÉPARATION</text>
+
+  <text x="36" y="98" class="section">Colis</text>
+  <text x="36" y="130">Référence</text>
+  <rect x="128" y="108" width="155" height="32" rx="4" fill="#ffffff" stroke="#aebfcd"/>
+  <text x="139" y="130">C-01</text>
+  <text x="312" y="130">Poids (kg)</text>
+  <rect x="400" y="108" width="96" height="32" rx="4" fill="#ffffff" stroke="#aebfcd"/>
+  <text x="411" y="130">2,00</text>
+
+  <text x="36" y="172" class="section">Itinéraire</text>
+  <rect x="36" y="187" width="808" height="119" rx="4" fill="#ffffff" stroke="#c8d4df"/>
+  <rect x="37" y="188" width="806" height="38" fill="#eef3f7"/>
+  <rect x="37" y="266" width="806" height="39" fill="#edf6ff"/>
+  <path d="M36 226h808M36 266h808M195 187v119M344 187v119M446 187v119M553 187v119M739 187v119" stroke="#d3dce4" fill="none"/>
+  <g class="petit section">
+    <text x="49" y="212">Départ</text><text x="208" y="212">Arrivée</text><text x="355" y="212">Distance</text>
+    <text x="458" y="212">Tarif</text><text x="565" y="212">Options</text><text x="750" y="212">Coût</text>
+  </g>
+  <g class="petit">
+    <text x="49" y="251">Casablanca</text><text x="208" y="251">Rabat</text><text x="355" y="251">90 km</text>
+    <text x="458" y="251">Standard</text><text x="565" y="251">Aucune</text><text x="750" y="251">15,20 DH</text>
+    <text x="49" y="290">Rabat</text><text x="208" y="290">Kénitra</text><text x="355" y="290">45 km</text>
+    <text x="458" y="290">Express</text><text x="565" y="290">Suivi + manutention</text><text x="750" y="290">29,40 DH</text>
+  </g>
+
+  <rect x="36" y="326" width="137" height="33" rx="4" fill="#ffffff" stroke="#aebfcd"/>
+  <text x="104" y="347" text-anchor="middle" class="petit">Ajouter un tronçon</text>
+  <text x="193" y="347" class="petit">Tarif :</text>
+  <rect x="235" y="326" width="105" height="33" rx="4" fill="#ffffff" stroke="#aebfcd"/>
+  <text x="245" y="347" class="petit">Express ▾</text>
+  <rect x="360" y="335" width="15" height="15" rx="2" fill="#2c648d"/>
+  <path d="m363 342 3 3 6-7" fill="none" stroke="white" stroke-width="1.5"/>
+  <text x="383" y="347" class="petit">Suivi renforcé (+3 DH)</text>
+  <rect x="582" y="335" width="15" height="15" rx="2" fill="#2c648d"/>
+  <path d="m585 342 3 3 6-7" fill="none" stroke="white" stroke-width="1.5"/>
+  <text x="605" y="347" class="petit">Manutention spéciale (+7 DH)</text>
+
+  <path d="M36 380h808" stroke="#d3dce4"/>
+  <rect x="36" y="400" width="90" height="34" rx="4" fill="#ffffff" stroke="#aebfcd"/>
+  <text x="81" y="422" text-anchor="middle" class="petit">Estimer</text>
+  <text x="145" y="423" class="section">Total : 44,60 DH</text>
+  <rect x="536" y="400" width="107" height="34" rx="4" fill="#234661"/>
+  <text x="589" y="422" text-anchor="middle" class="petit inverse">Expédier</text>
+  <rect x="658" y="400" width="186" height="34" rx="4" fill="#edf1f4" stroke="#d1dbe3"/>
+  <text x="751" y="422" text-anchor="middle" class="petit muet">Confirmer la livraison</text>
+</svg>
