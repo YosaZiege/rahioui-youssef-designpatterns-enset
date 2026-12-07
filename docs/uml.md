@@ -1,80 +1,111 @@
 # Q2. Diagramme de classes des expéditions
 
 ```mermaid
+---
+config:
+  themeVariables:
+    clusterBkg: '#f5f8fb'
+    clusterBorder: '#7b94aa'
+  themeCSS: |
+    .cluster-label text { font-weight: 700; }
+  state:
+    nodeSpacing: 22
+    rankSpacing: 105
+  class:
+    hideEmptyMembersBox: true
+---
 classDiagram
-    class Expedition {
-        +definirItineraire(Itineraire itineraire)
+    direction TB
+    namespace Metier["Modèle métier"] {
+      class Expedition {
+        +definirItineraire(Itineraire)
         +estimerCout() BigDecimal
         +etat() EtatExpedition
         +expedier()
         +confirmerLivraison()
-        +abonner(ObservateurExpedition observateur)
-        +desabonner(ObservateurExpedition observateur)
-    }
-    class EtatExpedition {
-        <<enumeration>>
-        PREPARATION
-        EN_TRANSIT
-        LIVREE
-    }
-    class ObservateurExpedition {
-        <<interface>>
-        +etatChange(EtatExpedition ancienEtat, EtatExpedition nouvelEtat)
-    }
-    class ControleAcces {
-        <<aspect>>
-    }
-    class Journalisation {
-        <<aspect>>
-    }
-    class ContexteRole {
-        +aRole(Role role) boolean
-        +executerAvec(Role role, Runnable action)
-    }
-    class Role {
-        <<enumeration>>
-        AGENT
-        CLIENT
-    }
-    class Colis {
+        +abonner(ObservateurExpedition)
+        +desabonner(ObservateurExpedition)
+      }
+      class Colis {
         String reference
         BigDecimal poidsKg
-    }
-    class Itineraire {
+      }
+      class Itineraire {
         List~Troncon~ troncons
-    }
-    class Troncon {
+      }
+      class Troncon {
         BigDecimal distanceKm
-        +avecTarif(PolitiqueTarifaire tarif) Troncon
-        +coutPour(Colis colis) BigDecimal
-    }
-    class Site {
+        +avecTarif(PolitiqueTarifaire) Troncon
+        +coutPour(Colis) BigDecimal
+      }
+      class Site {
         String code
         String nom
         TypeSite type
-    }
-    class TypeSite {
+      }
+      class TypeSite {
         <<enumeration>>
         DEPOT
         CENTRE_DE_TRI
         POINT_RELAIS
+      }
     }
-    class PolitiqueTarifaire {
+    namespace Cycle["Cycle de vie : State et Observer"] {
+      class EtatExpedition {
+        <<enumeration>>
+        PREPARATION
+        EN_TRANSIT
+        LIVREE
+      }
+      class ObservateurExpedition {
         <<interface>>
-        +cout(BigDecimal poidsKg, BigDecimal distanceKm) BigDecimal
+        +etatChange(EtatExpedition, EtatExpedition)
+      }
     }
-    class AncienCalculateur {
+    namespace Aspects["Aspects : AspectJ"] {
+      class ControleAcces {
+        <<aspect>>
+        operationSensible()
+      }
+      class Journalisation {
+        <<aspect>>
+        methodeDuModele()
+      }
+      class ContexteRole {
+        +aRole(Role) boolean
+        +executerAvec(Role, Runnable)
+      }
+      class Role {
+        <<enumeration>>
+        AGENT
+        CLIENT
+      }
+    }
+    namespace Tarification["Tarification : Strategy et Adapter"] {
+      class PolitiqueTarifaire {
         <<interface>>
-        +prixCentimes(int poidsGrammes, double distanceKm) int
+        +cout(BigDecimal, BigDecimal) BigDecimal
+      }
+      class AncienCalculateur {
+        <<interface>>
+        +prixCentimes(int, double) int
+      }
+      class TarifStandard
+      class TarifExpress
+      class AdaptateurTarifAncien
+    }
+    namespace Options["Options : Decorator"] {
+      class SuiviRenforce
+      class ManutentionSpeciale
     }
     Expedition --> "1" Colis
     Expedition --> "0..1" Itineraire
     Expedition --> "1" EtatExpedition : état courant
     Expedition --> "0..*" ObservateurExpedition : abonnés
-    ControleAcces ..> Expedition : protège les transitions
-    ControleAcces ..> ContexteRole : vérifie le rôle
+    ControleAcces ..> Expedition : avant expédition et livraison
+    ControleAcces ..> ContexteRole : exige AGENT
     ContexteRole --> Role
-    Journalisation ..> Expedition : journalise le modèle
+    Journalisation ..> Expedition : succès ou exception
     Itineraire --> "1..*" Troncon : ordre de parcours
     Troncon --> "1" Site : départ
     Troncon --> "1" Site : arrivée
