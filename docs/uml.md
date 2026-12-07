@@ -1,4 +1,4 @@
-# Diagramme de classes — expéditions
+# Q2. Diagramme de classes des expéditions
 
 ```mermaid
 classDiagram
@@ -98,3 +98,16 @@ classDiagram
 - **AspectJ :** `ControleAcces` vérifie le rôle `AGENT` avant `expedier()` et `confirmerLivraison()`. `Journalisation` enregistre le nom et l’issue des méthodes du paquet `modele`, y compris les méthodes privées et les refus d’accès. `ContexteRole` fournit le rôle pour les tests et la démonstration.
 
 Une expédition peut être créée sans itinéraire. Dès qu’un itinéraire est défini, il comporte au moins un tronçon et les codes des sites adjacents coïncident.
+
+## Cycle d’une expédition
+
+```mermaid
+stateDiagram-v2
+    direction LR
+    state "Préparation" as Preparation
+    state "En transit" as Transit
+    state "Livrée" as Livree
+    [*] --> Preparation
+    Preparation --> Transit : expedier() avec itinéraire valide et rôle AGENT
+    Transit --> Livree : confirmerLivraison() avec rôle AGENT
+```
