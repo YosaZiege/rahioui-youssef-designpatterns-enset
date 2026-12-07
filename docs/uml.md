@@ -1,10 +1,25 @@
-# Diagramme de classes — itinéraire et tarification
+# Diagramme de classes — expéditions
 
 ```mermaid
 classDiagram
     class Expedition {
         +definirItineraire(Itineraire itineraire)
         +estimerCout() BigDecimal
+        +etat() EtatExpedition
+        +expedier()
+        +confirmerLivraison()
+        +abonner(ObservateurExpedition observateur)
+        +desabonner(ObservateurExpedition observateur)
+    }
+    class EtatExpedition {
+        <<enumeration>>
+        PREPARATION
+        EN_TRANSIT
+        LIVREE
+    }
+    class ObservateurExpedition {
+        <<interface>>
+        +etatChange(EtatExpedition ancienEtat, EtatExpedition nouvelEtat)
     }
     class Colis {
         String reference
@@ -39,6 +54,8 @@ classDiagram
     }
     Expedition --> "1" Colis
     Expedition --> "0..1" Itineraire
+    Expedition --> "1" EtatExpedition : état courant
+    Expedition --> "0..*" ObservateurExpedition : abonnés
     Itineraire --> "1..*" Troncon : ordre de parcours
     Troncon --> "1" Site : départ
     Troncon --> "1" Site : arrivée
@@ -57,5 +74,7 @@ classDiagram
 - **Strategy :** un tronçon délègue son tarif à `PolitiqueTarifaire`. `avecTarif` retourne un tronçon avec la nouvelle stratégie ; l’itinéraire est remplacé avec `definirItineraire`.
 - **Adapter :** `AdaptateurTarifAncien` arrondit le poids au gramme et convertit les centimes retournés en DH.
 - **Decorator :** `SuiviRenforce` et `ManutentionSpeciale` enveloppent une politique existante. Les envelopper l’un dans l’autre ajoute 3 DH et 7 DH au même tronçon.
+- **State :** chaque valeur d’`EtatExpedition` définit ses opérations autorisées. Seule `PREPARATION` permet de remplacer l’itinéraire.
+- **Observer :** `Expedition` notifie les abonnés après une transition réussie. Un refus laisse l’état inchangé et ne déclenche aucune notification.
 
 Une expédition peut être créée sans itinéraire. Dès qu’un itinéraire est défini, il comporte au moins un tronçon et les codes des sites adjacents coïncident.
