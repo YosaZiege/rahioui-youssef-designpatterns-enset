@@ -21,6 +21,21 @@ classDiagram
         <<interface>>
         +etatChange(EtatExpedition ancienEtat, EtatExpedition nouvelEtat)
     }
+    class ControleAcces {
+        <<aspect>>
+    }
+    class Journalisation {
+        <<aspect>>
+    }
+    class ContexteRole {
+        +aRole(Role role) boolean
+        +executerAvec(Role role, Runnable action)
+    }
+    class Role {
+        <<enumeration>>
+        AGENT
+        CLIENT
+    }
     class Colis {
         String reference
         BigDecimal poidsKg
@@ -56,6 +71,10 @@ classDiagram
     Expedition --> "0..1" Itineraire
     Expedition --> "1" EtatExpedition : état courant
     Expedition --> "0..*" ObservateurExpedition : abonnés
+    ControleAcces ..> Expedition : protège les transitions
+    ControleAcces ..> ContexteRole : vérifie le rôle
+    ContexteRole --> Role
+    Journalisation ..> Expedition : journalise le modèle
     Itineraire --> "1..*" Troncon : ordre de parcours
     Troncon --> "1" Site : départ
     Troncon --> "1" Site : arrivée
@@ -76,5 +95,6 @@ classDiagram
 - **Decorator :** `SuiviRenforce` et `ManutentionSpeciale` enveloppent une politique existante. Les envelopper l’un dans l’autre ajoute 3 DH et 7 DH au même tronçon.
 - **State :** chaque valeur d’`EtatExpedition` définit ses opérations autorisées. Seule `PREPARATION` permet de remplacer l’itinéraire.
 - **Observer :** `Expedition` notifie les abonnés après une transition réussie. Un refus laisse l’état inchangé et ne déclenche aucune notification.
+- **AspectJ :** `ControleAcces` vérifie le rôle `AGENT` avant `expedier()` et `confirmerLivraison()`. `Journalisation` enregistre le nom et l’issue des méthodes du paquet `modele`, y compris les méthodes privées et les refus d’accès. `ContexteRole` fournit le rôle pour les tests et la démonstration.
 
 Une expédition peut être créée sans itinéraire. Dès qu’un itinéraire est défini, il comporte au moins un tronçon et les codes des sites adjacents coïncident.

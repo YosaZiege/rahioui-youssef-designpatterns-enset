@@ -3,6 +3,8 @@ package ma.enset.expeditions.modele;
 import static ma.enset.expeditions.modele.EtatExpedition.EN_TRANSIT;
 import static ma.enset.expeditions.modele.EtatExpedition.LIVREE;
 import static ma.enset.expeditions.modele.EtatExpedition.PREPARATION;
+import static ma.enset.expeditions.securite.ContexteRole.executerAvec;
+import static ma.enset.expeditions.securite.Role.AGENT;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -30,10 +32,10 @@ class ExpeditionEtatTest {
 
         assertEquals(PREPARATION, expedition.etat());
         expedition.definirItineraire(itineraire("90"));
-        expedition.expedier();
+        executerAvec(AGENT, expedition::expedier);
         assertEquals(EN_TRANSIT, expedition.etat());
         expedition.desabonner(client);
-        expedition.confirmerLivraison();
+        executerAvec(AGENT, expedition::confirmerLivraison);
 
         assertEquals(LIVREE, expedition.etat());
         assertEquals(List.of("PREPARATION -> EN_TRANSIT", "EN_TRANSIT -> LIVREE"), tableauDeBord);
@@ -44,9 +46,9 @@ class ExpeditionEtatTest {
     void refuseExpeditionSansItineraireEtLivraisonAvantDepart() {
         List<EtatExpedition> notifications = new ArrayList<>();
         expedition.abonner((avant, apres) -> notifications.add(apres));
-        assertThrows(IllegalStateException.class, expedition::expedier);
+        assertThrows(IllegalStateException.class, () -> executerAvec(AGENT, expedition::expedier));
         expedition.definirItineraire(itineraire("90"));
-        assertThrows(IllegalStateException.class, expedition::confirmerLivraison);
+        assertThrows(IllegalStateException.class, () -> executerAvec(AGENT, expedition::confirmerLivraison));
         assertEquals(PREPARATION, expedition.etat());
         assertTrue(notifications.isEmpty());
     }
@@ -57,16 +59,16 @@ class ExpeditionEtatTest {
         expedition.abonner((avant, apres) -> notifications.add(apres));
         expedition.definirItineraire(itineraire("90"));
         BigDecimal coutInitial = expedition.estimerCout();
-        expedition.expedier();
+        executerAvec(AGENT, expedition::expedier);
         assertThrows(IllegalStateException.class, () -> expedition.definirItineraire(itineraire("100")));
-        assertThrows(IllegalStateException.class, expedition::expedier);
+        assertThrows(IllegalStateException.class, () -> executerAvec(AGENT, expedition::expedier));
         assertEquals(EN_TRANSIT, expedition.etat());
         assertEquals(coutInitial, expedition.estimerCout());
 
-        expedition.confirmerLivraison();
+        executerAvec(AGENT, expedition::confirmerLivraison);
         assertThrows(IllegalStateException.class, () -> expedition.definirItineraire(itineraire("100")));
-        assertThrows(IllegalStateException.class, expedition::confirmerLivraison);
-        assertThrows(IllegalStateException.class, expedition::expedier);
+        assertThrows(IllegalStateException.class, () -> executerAvec(AGENT, expedition::confirmerLivraison));
+        assertThrows(IllegalStateException.class, () -> executerAvec(AGENT, expedition::expedier));
         assertEquals(LIVREE, expedition.etat());
         assertEquals(List.of(EN_TRANSIT, LIVREE), notifications);
     }
